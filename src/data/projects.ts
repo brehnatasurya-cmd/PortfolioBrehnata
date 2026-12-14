@@ -13,6 +13,9 @@ export type Project = {
   features: string[];
   implementation: string;
   learning: string;
+  demoUrl?: string;
+  repositoryUrl?: string;
+  previewImage?: string;
 };
 
 export const projects: Project[] = [
@@ -23,6 +26,7 @@ export const projects: Project[] = [
     summary: "Website pemilihan ketua OSIS untuk menampilkan proses pemilihan dan mengelola data kandidat.",
     stack: ["PHP", "MySQL"],
     accent: "blue",
+    demoUrl: "https://pilketos-tamsis.vercel.app/",
     role: "[Tambahkan peran dan kontribusi Anda]",
     problem: "[Jelaskan kebutuhan yang mendorong proyek ini]",
     solution: "Website pemilihan ketua OSIS untuk menampilkan proses pemilihan dan mengelola data kandidat.",
@@ -37,6 +41,7 @@ export const projects: Project[] = [
     summary: "Sistem kasir berbasis web untuk manajemen produk dan transaksi penjualan.",
     stack: ["PHP", "[Database belum dicantumkan]"],
     accent: "green",
+    demoUrl: "https://cashier-system-ochre.vercel.app/",
     role: "[Tambahkan peran dan kontribusi Anda]",
     problem: "[Jelaskan kebutuhan yang mendorong proyek ini]",
     solution: "Sistem kasir berbasis web untuk manajemen produk dan transaksi penjualan.",
@@ -51,6 +56,7 @@ export const projects: Project[] = [
     summary: "Platform e-book yang ditujukan untuk perempuan dengan fokus pada pengalaman membaca dan konten digital.",
     stack: ["[Tambahkan teknologi yang digunakan]"],
     accent: "purple",
+    demoUrl: "https://dear-adara-eight.vercel.app/",
     role: "[Tambahkan peran dan kontribusi Anda]",
     problem: "[Jelaskan kebutuhan yang mendorong proyek ini]",
     solution: "Platform e-book yang ditujukan untuk perempuan dengan fokus pada pengalaman membaca dan konten digital.",
@@ -65,6 +71,7 @@ export const projects: Project[] = [
     summary: "Portal informasi peserta didik sebagai media penyampaian informasi dan pengumuman.",
     stack: ["[Tambahkan teknologi yang digunakan]"],
     accent: "blue",
+    demoUrl: "https://portofolio-portal-informasi-peserta-seven.vercel.app/",
     role: "[Tambahkan peran dan kontribusi Anda]",
     problem: "[Jelaskan kebutuhan yang mendorong proyek ini]",
     solution: "Portal informasi peserta didik sebagai media penyampaian informasi dan pengumuman.",
@@ -74,11 +81,12 @@ export const projects: Project[] = [
   },
   {
     slug: "organization-website",
-    title: "Organization Website",
+    title: "HIMOM JKT Raya",
     category: "Web Application",
-    summary: "Website profil organisasi untuk menampilkan identitas, program kerja, dan dokumentasi.",
+    summary: "Website organisasi HIMOM JKT Raya.",
     stack: ["[Tambahkan teknologi yang digunakan]"],
     accent: "green",
+    demoUrl: "https://himomjktraya.vercel.app/",
     role: "[Tambahkan peran dan kontribusi Anda]",
     problem: "[Jelaskan kebutuhan yang mendorong proyek ini]",
     solution: "Website profil organisasi untuk menampilkan identitas, program kerja, dan dokumentasi.",
@@ -93,10 +101,41 @@ export const projects: Project[] = [
     summary: "Aplikasi untuk melakukan pengecekan nama berdasarkan layanan yang didukung.",
     stack: ["[Tambahkan teknologi yang digunakan]"],
     accent: "purple",
+    demoUrl: "https://portofolio-app-name-checker.vercel.app/",
     role: "[Tambahkan peran dan kontribusi Anda]",
     problem: "[Jelaskan kebutuhan yang mendorong proyek ini]",
     solution: "Aplikasi untuk melakukan pengecekan nama berdasarkan layanan yang didukung.",
     features: ["Pengecekan nama pada layanan yang didukung"],
+    implementation: "[Tambahkan detail implementasi yang akurat]",
+    learning: "[Tambahkan tantangan dan hal yang Anda pelajari]",
+  },
+  {
+    slug: "cofai-space",
+    title: "CofAI Space",
+    category: "Web Application",
+    summary: "Website CofAI Space.",
+    stack: ["[Tambahkan teknologi yang digunakan]"],
+    accent: "blue",
+    demoUrl: "https://cofaispace.vercel.app/",
+    role: "[Tambahkan peran dan kontribusi Anda]",
+    problem: "[Jelaskan kebutuhan yang mendorong proyek ini]",
+    solution: "Website CofAI Space.",
+    features: ["[Tambahkan fitur yang tersedia]"],
+    implementation: "[Tambahkan detail implementasi yang akurat]",
+    learning: "[Tambahkan tantangan dan hal yang Anda pelajari]",
+  },
+  {
+    slug: "ospk-sman-sage",
+    title: "OSPK SMAN SAGE",
+    category: "Web Application",
+    summary: "Website OSPK SMAN SAGE.",
+    stack: ["[Tambahkan teknologi yang digunakan]"],
+    accent: "green",
+    demoUrl: "https://ospksmansage-3kla.vercel.app/",
+    role: "[Tambahkan peran dan kontribusi Anda]",
+    problem: "[Jelaskan kebutuhan yang mendorong proyek ini]",
+    solution: "Website OSPK SMAN SAGE.",
+    features: ["[Tambahkan fitur yang tersedia]"],
     implementation: "[Tambahkan detail implementasi yang akurat]",
     learning: "[Tambahkan tantangan dan hal yang Anda pelajari]",
   },
