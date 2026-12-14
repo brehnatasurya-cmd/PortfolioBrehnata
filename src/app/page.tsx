@@ -17,7 +17,7 @@ const skillGroups = [
 
 const profileLinks = [
   { label: "WhatsApp", href: "https://wa.me/6281515272783", icon: MessageCircle },
-  { label: "TikTok", href: "https://www.tiktok.com/breesks", icon: Music2 },
+  { label: "TikTok", href: "https://www.tiktok.com/@breesks", icon: Music2 },
   { label: "Instagram", href: "https://www.instagram.com/brehnatasks/", icon: Instagram },
   { label: "Email", href: "mailto:brehnattasurya@gmail.com", icon: Mail },
 ];
