@@ -15,4 +15,4 @@ Project screenshots, live demo URLs, repository URLs, CV, social profiles, and p
 
 ## Project links and previews
 
-Each project has a `demoUrl` for its live preview and external link. The demo is embedded in project cards and detail pages; the demo link remains available if the deployed site blocks embedding. Set `repositoryUrl` to show a source link when available. A local screenshot can replace the live embed: put it in `public/images/projects/` and set `previewImage` to a path such as `/images/projects/osis-election.webp`. WebP or JPG is recommended.
+Each project has a `demoUrl` for its live preview and external link. The demo is embedded in project cards and detail pages; the demo link remains available if the deployed site blocks embedding. Set `repositoryUrl` to show a source link when available. Keep screenshot originals in `assets/`, copy the files used by Next.js to `public/images/projects/`, and set `previewImage` to the corresponding public path. WebP or JPG is recommended.
