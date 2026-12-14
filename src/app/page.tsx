@@ -1,4 +1,5 @@
-import { ArrowDown, Github, Linkedin, MoveUpRight } from "lucide-react";
+import Image from "next/image";
+import { ArrowDown, Instagram, Mail, MessageCircle, MoveUpRight, Music2 } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { NeonCard } from "@/components/neon-card";
 import { ProjectList } from "@/components/project-list";
@@ -12,6 +13,13 @@ const skillGroups = [
   { number: "03", title: "Backend development", items: ["PHP", "Node.js"] },
   { number: "04", title: "Database & services", items: ["MySQL", "PostgreSQL", "Supabase"] },
   { number: "05", title: "Tools & workflow", items: ["Git", "GitHub", "VS Code"] },
+];
+
+const profileLinks = [
+  { label: "WhatsApp", href: "https://wa.me/6281515272783", icon: MessageCircle },
+  { label: "TikTok", href: "https://www.tiktok.com/breesks", icon: Music2 },
+  { label: "Instagram", href: "https://www.instagram.com/brehnatasks/", icon: Instagram },
+  { label: "Email", href: "mailto:brehnattasurya@gmail.com", icon: Mail },
 ];
 
 export default function Home() {
@@ -34,14 +42,17 @@ export default function Home() {
                 <a className="button button--primary" href="#projects">Explore my projects <ArrowDown size={16} aria-hidden="true" /></a>
                 <span className="cv-note">CV <span>Coming soon</span></span>
               </div>
-              <div className="hero-socials" aria-label="Profil sosial">
-                <span><Github size={17} aria-hidden="true" /> GitHub <small>Belum ditautkan</small></span>
-                <span><Linkedin size={17} aria-hidden="true" /> LinkedIn <small>Belum ditautkan</small></span>
+              <div className="hero-socials" aria-label="Tautan kontak">
+                {profileLinks.map(({ label, href, icon: Icon }) => href ? (
+                  <a className="profile-link" key={label} href={href} target="_blank" rel="noreferrer"><Icon size={17} aria-hidden="true" /><span>{label}</span><MoveUpRight size={12} aria-hidden="true" /></a>
+                ) : (
+                  <span className="profile-link profile-link--pending" key={label}><Icon size={17} aria-hidden="true" /><span>{label}</span><small>Segera</small></span>
+                ))}
               </div>
             </div>
             <div className="hero-side" aria-label="Identitas portofolio">
               <div className="hero-index"><span>SELECTED WORK</span><strong>{String(projectCount).padStart(2, "0")}<span> PROJECTS</span></strong></div>
-              <div className="orbit-art" aria-hidden="true"><div className="orbit orbit--outer" /><div className="orbit orbit--middle" /><div className="orbit orbit--inner" /><span className="orbit-cross orbit-cross--one" /><span className="orbit-cross orbit-cross--two" /><span className="orbit-center">B.</span><span className="orbit-label">WEB / SYSTEMS / IDEAS</span></div>
+              <div className="profile-portrait"><Image src="/images/bree.png" alt="Foto Brehnata" fill priority sizes="(max-width: 760px) 58vw, 320px" /></div>
               <p className="hero-side-caption">Thoughtful interfaces.<br />Useful systems. Built with care.</p>
             </div>
           </div>
