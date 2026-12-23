@@ -64,7 +64,7 @@ button { color: inherit; font: inherit; }
 .availability { display: flex; align-items: center; gap: 8px; }
 .availability b { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
 .hero-stage { width: min(1440px,100%); display: grid; grid-template-columns: 1fr minmax(220px,32vw,430px) 1fr; align-items: center; gap: 12px; margin: auto 0 5px; }
-.hero-name { font-size: clamp(60px,10.5vw,155px); font-weight: 900; letter-spacing: -.085em; line-height: .83; white-space: nowrap; }
+.hero-name { font-size: clamp(54px,9vw,135px); font-weight: 900; letter-spacing: -.085em; line-height: .83; white-space: nowrap; }
 .hero-name-left { justify-self: end; text-align: right; }
 .hero-name-right { justify-self: start; }
 .hero-period { color: var(--accent); }
@@ -254,7 +254,7 @@ button { color: inherit; font: inherit; }
   .nav-links a { font-size: 8px; }
   .nav-links .nav-ai { display: none; }
   .hero-stage { grid-template-columns: 1fr minmax(190px,29vw) 1fr; }
-  .hero-name { font-size: clamp(54px,9.4vw,90px); }
+  .hero-name { font-size: clamp(42px,8vw,76px); }
   .hero-portrait { min-height: 280px; }
   .page-shell,.footer-inner { width: min(100% - 48px,720px); }
   .focus-list>div { grid-template-columns: 35px 1fr 1.2fr; gap: 13px; padding: 16px 0; }
@@ -276,9 +276,9 @@ button { color: inherit; font: inherit; }
   .availability { gap: 5px; }
   .hero-stage { position: relative; flex: 1; min-height: 430px; display: flex; justify-content: center; align-items: center; margin: 42px 0 0; }
   .hero-portrait { order: 0; width: min(64vw,280px); min-height: 0; max-height: 390px; aspect-ratio: .76; }
-  .hero-name { position: absolute; z-index: 2; top: 11%; font-size: clamp(42px,12vw,73px); letter-spacing: -.085em; }
-  .hero-name-left { right: calc(50% + 65px); }
-  .hero-name-right { left: calc(50% + 64px); top: 34%; }
+  .hero-name { position: absolute; z-index: 2; top: 11%; font-size: clamp(32px,8vw,48px); letter-spacing: -.085em; }
+  .hero-name-left { right: calc(50% + 8px); }
+  .hero-name-right { left: calc(50% + 8px); top: 34%; }
   .social-row { gap: 6px; margin-top: 15px; }
   .social-row a { width: 35px; height: 35px; }
   .social-row svg { width: 14px; height: 14px; }

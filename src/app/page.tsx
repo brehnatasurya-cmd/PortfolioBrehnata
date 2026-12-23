@@ -119,7 +119,7 @@ function DraggableIdCard() {
       <div className="id-card">
         <div className="id-card-head"><span>BREHNATA.DEV</span><span>PORTFOLIO / 01</span></div>
         <div className="id-photo"><Image src="/images/foto-jas.jpg" alt="Brehnata mengenakan jas" fill sizes="(max-width: 650px) 230px, 280px" draggable={false} /></div>
-        <div className="id-person"><span>FULL-STACK WEB DEVELOPER</span><h3>Brehnata<br />Surya</h3></div>
+        <div className="id-person"><span>FULL-STACK WEB DEVELOPER</span><h3>Brehnata<br />Suryo</h3></div>
         <div className="id-card-bottom"><span>@breesks</span><span>INDONESIA</span></div>
       </div>
     </div>
@@ -182,15 +182,15 @@ export default function Home() {
       <section className="f-hero" id="home" aria-labelledby="hero-title">
         <div className="hero-meta"><span>FULL-STACK <i /> WEB DEVELOPER <i /> INDONESIA</span><span className="availability"><b /> OPEN TO PROJECTS</span></div>
         <div className="hero-stage">
-          <div className="hero-name hero-name-left">Brehna<span className="social-row"><a href={profileLinks[0].href} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle /></a><a href={profileLinks[3].href} aria-label="Email"><Mail /></a></span></div>
+          <div className="hero-name hero-name-left">Brehnata<span className="social-row"><a href={profileLinks[0].href} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle /></a><a href={profileLinks[3].href} aria-label="Email"><Mail /></a></span></div>
           <TiltCard className="hero-portrait">
             <div className="portrait-halo" />
             <Image src="/images/bree.png" alt="Foto Brehnata" fill priority sizes="(max-width: 650px) 64vw, 430px" />
             <span className="portrait-index">01 / PROFILE</span>
           </TiltCard>
-          <div className="hero-name hero-name-right">Surya<span className="hero-period">.</span><span className="social-row"><a href={profileLinks[1].href} target="_blank" rel="noreferrer" aria-label="TikTok"><Music2 /></a><a href={profileLinks[2].href} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram /></a></span></div>
+          <div className="hero-name hero-name-right">Suryo<span className="hero-period">.</span><span className="social-row"><a href={profileLinks[1].href} target="_blank" rel="noreferrer" aria-label="TikTok"><Music2 /></a><a href={profileLinks[2].href} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram /></a></span></div>
         </div>
-        <h1 id="hero-title" className="sr-only">Brehnata Surya, Full-Stack Web Developer</h1>
+        <h1 id="hero-title" className="sr-only">Brehnata Suryo, Full-Stack Web Developer</h1>
         <div className="hero-description"><span className="hero-role">FULL-STACK WEB DEVELOPER</span><p>Building useful, thoughtful digital experiences for the web.</p><a className="hero-scroll" href="#about">SCROLL TO EXPLORE <ArrowDown size={14} /></a></div>
         <div className="availability-ribbon" aria-label="Building for the web. Open to projects and collaboration.">
           <div className="ribbon-track" aria-hidden="true">{[0, 1].map((copy) => <div className="ribbon-segment" key={copy}><span>FULL-STACK WEB DEVELOPER</span><b>Ã¢Å“Â³</b><span>AVAILABLE FOR PROJECTS</span><b>Ã¢Å“Â³</b><span>BUILDING USEFUL THINGS</span><b>Ã¢Å“Â³</b></div>)}</div>
