@@ -2,6 +2,9 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -132,23 +135,51 @@ function ProjectArtwork({ url, title }: { url?: string; title: string }) {
 }
 
 export default function Home() {
+  const pageRef = useRef<HTMLElement | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [light, setLight] = useState(false);
 
   useEffect(() => {
-    let frame = 0;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const updateGrid = () => {
-      window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(() => {
-        document.documentElement.style.setProperty("--hero-scroll", `${Math.min(window.scrollY, 1400) * -0.18}px`);
-      });
+      document.documentElement.style.setProperty("--hero-scroll", `${Math.min(window.scrollY, 1400) * -0.18}px`);
     };
-
     window.addEventListener("scroll", updateGrid, { passive: true });
     updateGrid();
+
+    if (reduceMotion || !pageRef.current) return () => window.removeEventListener("scroll", updateGrid);
+
+    gsap.registerPlugin(ScrollTrigger);
+    const lenis = new Lenis({ autoRaf: false, lerp: 0.09, smoothWheel: true, anchors: true });
+    lenis.on("scroll", ScrollTrigger.update);
+    const tick = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(tick);
+
+    const animations = gsap.context(() => {
+      gsap.fromTo(".hero-meta > span", { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.65, stagger: 0.1, ease: "power2.out" });
+      gsap.fromTo(".hero-name-left", { autoAlpha: 0, x: -28 }, { autoAlpha: 1, x: 0, duration: 0.85, delay: 0.08, ease: "power3.out" });
+      gsap.fromTo(".hero-name-right", { autoAlpha: 0, x: 28 }, { autoAlpha: 1, x: 0, duration: 0.85, delay: 0.08, ease: "power3.out" });
+      gsap.fromTo(".hero-portrait", { autoAlpha: 0, clipPath: "inset(0 0 12% 0 round 47% 47% 8px 8px)" }, { autoAlpha: 1, clipPath: "inset(0 0 0 0 round 47% 47% 8px 8px)", duration: 1, ease: "power3.out" });
+      gsap.fromTo(".hero-description", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.7, delay: 0.25, ease: "power2.out" });
+
+      gsap.utils.toArray<HTMLElement>(".about-title, .about-feature-card, .about-photo, .about-note, .toolkit-profile, .toolkit-panel, .section-label, .section-heading-row, .project-card, .experience-copy, .footer-main").forEach((element) => {
+        gsap.fromTo(element, { autoAlpha: 0, clipPath: "inset(0 0 10% 0 round 18px)" }, {
+          autoAlpha: 1,
+          clipPath: "inset(0 0 0 0 round 18px)",
+          duration: 0.72,
+          ease: "power2.out",
+          scrollTrigger: { trigger: element, start: "top 88%", once: true },
+        });
+      });
+    }, pageRef);
+
+    const refresh = window.requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => {
       window.removeEventListener("scroll", updateGrid);
-      window.cancelAnimationFrame(frame);
+      window.cancelAnimationFrame(refresh);
+      animations.revert();
+      gsap.ticker.remove(tick);
+      lenis.destroy();
     };
   }, []);
 
@@ -159,7 +190,7 @@ export default function Home() {
   }
 
   return (
-    <main className="faliq-site">
+    <main ref={pageRef} className="faliq-site">
       <header className="faliq-nav">
         <a className="nav-brand" href="#home" aria-label="Brehnata, home">
           <span className="brand-mark">B.</span>
